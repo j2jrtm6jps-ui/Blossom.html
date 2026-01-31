@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💖</title>
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Courier New', monospace;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        overflow: hidden;
+        color: #ff0066;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 0.5em;
+    }
+    p {
+        font-size: 1.2em;
+    }
+    button {
+        background-color: #ff0066;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        z-index: 10;
+        position: relative;
+    }
+    button:hover {
+        transform: scale(1.1);
+    }
+    .hidden {
+        display: none;
+    }
+    .heart {
+        font-size: 3em;
+        animation: pulse 1s infinite;
+        margin-top: 20px;
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.5); }
+    }
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        top: 0;
+        animation: fall 3s linear infinite;
+        border-radius: 50%;
+        opacity: 0.8;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .celebration h1 {
+        font-size: 3em;
+        color: #ff3399;
+        animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.5); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<h1>Hey Blossom 🌸</h1>
+<p>Will you be my Valentine?</p>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙃</button>
+
+<div id="celebration" class="hidden celebration">
+    <h1>Yesss! I knew it 😏</h1>
+    <p>You just made the best decision of your life, Blossom 💕</p>
+    <p>Prepare yourself for endless love… and a little sarcastic teasing 😘</p>
+    <div class="heart">❤️💖❤️</div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const celebration = document.getElementById('celebration');
+
+    // Make the No button impossible to click
+    noBtn.addEventListener('mouseover', () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    // Yes button triggers loud celebration
+    yesBtn.addEventListener('click', () => {
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+        celebration.classList.remove('hidden');
+        document.body.style.backgroundColor = '#ffccff';
+
+        // Create confetti
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+            confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+            confetti.style.width = 5 + Math.random()*10 + 'px';
+            confetti.style.height = confetti.style.width;
+            document.body.appendChild(confetti);
+        }
+    });
+</script>
+
+</body>
+</html>
